@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="apple-mobile-web-app-title" content="SpendMind">
+  <title>SpendMind — Track Daily Spending With Clarity</title>
+  <meta name="description" content="Log daily expenses in seconds, set monthly category budgets with early alerts, view cashflow trends, and export clean Excel (.xlsx) reports.">
+  <meta property="og:title" content="SpendMind — Track Daily Spending With Clarity">
+  <meta property="og:description" content="Mobile-first personal finance tracker with monthly budgets, Chart.js cashflow analytics, and formatted Excel exports.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SpendMind — Track Daily Spending With Clarity">
+  <meta name="twitter:description" content="Log expenses in seconds, track monthly budgets, and export Excel reports in one lightweight app.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230F766E'/%3E%3Cpath d='M5 15.5h4l2.5-6 4 9 2.5-4.5H23' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20.5' cy='7.5' r='1.6' fill='%2399F6E4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/landing.css">
+  <script type="module" src="/js/landing.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="SpendMind home">
+        <svg class="brand-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="#0F766E"/>
+          <path d="M5 15.5h4l2.5-6 4 9 2.5-4.5H23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20.5" cy="7.5" r="1.6" fill="#99F6E4"/>
+        </svg>
+        <span class="brand-wordmark">SpendMind</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#features" class="nav-anchor">Features</a>
+        <a href="#preview" class="nav-anchor">Preview</a>
+        <a href="#security" class="nav-anchor">Security</a>
+        <a href="#faq" class="nav-anchor">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/login" class="btn btn-ghost">Log In</a>
+        <a href="/register" class="btn btn-primary btn-pill">Get Started</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#preview" class="mobile-nav-link">Preview</a>
+        <a href="#security" class="mobile-nav-link">Security</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+      </nav>
+      <div class="mobile-menu-ctas">
+        <a href="/login" class="btn btn-secondary btn-block">Log In</a>
+        <a href="/register" class="btn btn-primary btn-block">Get Started Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">Mobile-first personal finance</span>
+          <h1 class="hero-title">Track daily spending with clarity.</h1>
+          <p class="hero-subtitle">
+            Log expenses in seconds, set monthly budgets with early alerts, view cashflow trends, and export clean Excel reports—all in one lightweight app.
+          </p>
+          <div class="hero-ctas">
+            <a href="/register" class="btn btn-primary btn-lg">Get Started Free</a>
+            <a href="/login?demo=1" class="btn btn-secondary btn-lg">Try Live Demo</a>
+          </div>
+          <p class="hero-footnote">
+            INR, USD, EUR &amp; GBP · Excel (.xlsx) &amp; CSV exports · Free demo included
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow" aria-hidden="true"></div>
+
+          <div class="float-chip float-chip-top" aria-hidden="true">
+            <span class="float-dot float-dot-amber"></span>
+            <span>Budget alert · Food at 82%</span>
+          </div>
+
+          <div class="phone-frame" aria-label="SpendMind mobile app dashboard preview">
+            <div class="phone-topbar">
+              <div class="phone-brand">
+                <svg class="phone-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <rect width="28" height="28" rx="7" fill="#0F766E"/>
+                  <path d="M5 15.5h4l2.5-6 4 9 2.5-4.5H23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="20.5" cy="7.5" r="1.6" fill="#99F6E4"/>
+                </svg>
+                <span>SpendMind</span>
+              </div>
+              <span class="phone-month-pill num">&lsaquo; Dec 2026 &rsaquo;</span>
+            </div>
+
+            <div class="phone-body">
+              <div class="mock-hero-card">
+                <div class="mock-hero-head">
+                  <span>Net Balance</span>
+                  <span class="mock-saved-pill num">55.6% saved</span>
+                </div>
+                <div class="mock-hero-balance num">&#8377;25,000.00</div>
+                <div class="mock-hero-pills">
+                  <div class="mock-flow-pill income">
+                    <span class="mock-flow-label">Income</span>
+                    <span class="mock-flow-val num">+&#8377;45,000</span>
+                  </div>
+                  <div class="mock-flow-pill expense">
+                    <span class="mock-flow-label">Expense</span>
+                    <span class="mock-flow-val num">-&#8377;20,000</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mock-mini-charts">
+                <div class="mock-mini-card">
+                  <div class="mock-mini-title">Cashflow</div>
+                  <svg class="mini-bar-svg" viewBox="0 0 130 48" aria-hidden="true">
+                    <rect x="6" y="18" width="7" height="26" rx="2" fill="#047857"/>
+                    <rect x="15" y="28" width="7" height="16" rx="2" fill="#BE123C"/>
+                    <rect x="30" y="10" width="7" height="34" rx="2" fill="#047857"/>
+                    <rect x="39" y="24" width="7" height="20" rx="2" fill="#BE123C"/>
+                    <rect x="54" y="22" width="7" height="22" rx="2" fill="#047857"/>
+                    <rect x="63" y="30" width="7" height="14" rx="2" fill="#BE123C"/>
+                    <rect x="78" y="6" width="7" height="38" rx="2" fill="#047857"/>
+                    <rect x="87" y="18" width="7" height="26" rx="2" fill="#BE123C"/>
+                    <rect x="102" y="14" width="7" height="30" rx="2" fill="#047857"/>
+                    <rect x="111" y="26" width="7" height="18" rx="2" fill="#BE123C"/>
+                  </svg>
+                </div>
+                <div class="mock-mini-card mock-ring-card">
+                  <div class="mock-mini-title">Split</div>
+                  <svg class="mini-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="17" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+                    <circle cx="24" cy="24" r="17" fill="none" stroke="#0F766E" stroke-width="6" stroke-dasharray="52 55" stroke-dashoffset="12"/>
+                    <circle cx="24" cy="24" r="17" fill="none" stroke="#BE123C" stroke-width="6" stroke-dasharray="32 75" stroke-dashoffset="-40"/>
+                    <circle cx="24" cy="24" r="17" fill="none" stroke="#B45309" stroke-width="6" stroke-dasharray="22 85" stroke-dashoffset="-72"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="mock-date-group">
+                <div class="mock-date-label">Today</div>
+                <div class="mock-tx-list">
+                  <div class="mock-tx-row">
+                    <div class="mock-tx-left">
+                      <span class="mock-tx-icon expense">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                          <line x1="3" y1="6" x2="21" y2="6"/>
+                        </svg>
+                      </span>
+                      <div>
+                        <div class="mock-tx-name">Shopping</div>
+                        <div class="mock-tx-meta">Cash</div>
+                      </div>
+                    </div>
+                    <span class="mock-tx-amt expense num">-&#8377;20,000</span>
+                  </div>
+                  <div class="mock-tx-row">
+                    <div class="mock-tx-left">
+                      <span class="mock-tx-icon income">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <rect x="2" y="7" width="20" height="14" rx="2"/>
+                          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                      </span>
+                      <div>
+                        <div class="mock-tx-name">Salary</div>
+                        <div class="mock-tx-meta">UPI</div>
+                      </div>
+                    </div>
+                    <span class="mock-tx-amt income num">+&#8377;45,000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-bottom-nav" aria-hidden="true">
+              <span class="pnav-item active">Home</span>
+              <span class="pnav-item">History</span>
+              <span class="pnav-fab">+</span>
+              <span class="pnav-item">Budgets</span>
+              <span class="pnav-item">More</span>
+            </div>
+          </div>
+
+          <div class="float-chip float-chip-bottom" aria-hidden="true">
+            <span class="float-dot float-dot-teal"></span>
+            <span>Exported spendmind-dec.xlsx</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capability Strip -->
+    <section class="capability-strip" aria-label="Core capabilities">
+      <div class="container capability-grid">
+        <div class="capability-item">
+          <div class="capability-value num">&#8377; / $ / &#8364; / &#163;</div>
+          <div class="capability-label">Multi-currency formatting</div>
+        </div>
+        <div class="capability-item">
+          <div class="capability-value">Excel &amp; CSV</div>
+          <div class="capability-label">Fitted .xlsx exports with clean dates</div>
+        </div>
+        <div class="capability-item">
+          <div class="capability-value num">80% / 100%</div>
+          <div class="capability-label">Early budget threshold alerts</div>
+        </div>
+        <div class="capability-item">
+          <div class="capability-value num">DECIMAL(12,2)</div>
+          <div class="capability-label">Exact SQL monetary precision</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Features</span>
+          <h2 class="section-title">Everything you need for daily money clarity</h2>
+          <p class="section-subtitle">
+            Designed for fast mobile entry without spreadsheets, clutter, or bloated dashboards.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal-target">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <h3>One-Thumb Quick Logging</h3>
+            <p>Segmented Expense/Income bottom sheet, numeric keypad input, and UPI, Card, Cash, or Bank tags.</p>
+          </article>
+
+          <article class="feature-card reveal-target">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v10l8.66 5"/>
+                <circle cx="12" cy="12" r="9"/>
+              </svg>
+            </div>
+            <h3>Monthly Budgets &amp; Alerts</h3>
+            <p>Set category limits with visual progress bars that shift amber at 80% and rose at 100%.</p>
+          </article>
+
+          <article class="feature-card reveal-target">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3>Clear Cashflow Analytics</h3>
+            <p>Daily income vs. expense bars and category spending donut charts rendered locally with Chart.js.</p>
+          </article>
+
+          <article class="feature-card reveal-target">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <h3>Excel-Ready Exports</h3>
+            <p>Download filtered .xlsx workbooks with fitted column widths and clean dates, plus safe CSV exports.</p>
+          </article>
+
+          <article class="feature-card reveal-target">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <circle cx="7" cy="7" r="1.2"/>
+              </svg>
+            </div>
+            <h3>Custom Categories &amp; Currencies</h3>
+            <p>Add color-coded custom categories and switch seamlessly between INR, USD, EUR, and GBP.</p>
+          </article>
+
+          <article class="feature-card reveal-target">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3>Date-Grouped History &amp; Search</h3>
+            <p>Scan Today and Yesterday transaction cards with debounced search and instant filter chips.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive App Preview -->
+    <section class="section" id="preview">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Interactive Preview</span>
+          <h2 class="section-title">Explore the mobile workspace</h2>
+          <p class="section-subtitle">
+            Switch between core views to see how SpendMind keeps daily tracking effortless.
+          </p>
+
+          <div class="preview-tablist" role="tablist" aria-label="App preview screens">
+            <button
+              type="button"
+              role="tab"
+              id="tab-dashboard"
+              class="preview-tab active"
+              aria-selected="true"
+              aria-controls="panel-dashboard"
+              tabindex="0"
+              data-preview="dashboard"
+            >Dashboard</button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-history"
+              class="preview-tab"
+              aria-selected="false"
+              aria-controls="panel-history"
+              tabindex="-1"
+              data-preview="history"
+            >History</button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-budgets"
+              class="preview-tab"
+              aria-selected="false"
+              aria-controls="panel-budgets"
+              tabindex="-1"
+              data-preview="budgets"
+            >Budgets</button>
+          </div>
+        </div>
+
+        <div class="preview-stage reveal-target">
+          <div class="preview-panels">
+            <!-- Dashboard Panel -->
+            <div
+              role="tabpanel"
+              id="panel-dashboard"
+              aria-labelledby="tab-dashboard"
+              class="preview-panel"
+            >
+              <div class="preview-grid">
+                <div class="preview-copy">
+                  <h3>Monthly pulse at a glance</h3>
+                  <p>
+                    See your net balance, month-over-month income and expense deltas, savings rate, and daily cashflow trends the moment you open the app.
+                  </p>
+                  <ul class="preview-bullets">
+                    <li>Hero net balance with instant income/expense split</li>
+                    <li>Daily cashflow bar chart across every day of the month</li>
+                    <li>Category spending breakdown with live percentages</li>
+                  </ul>
+                </div>
+                <div class="preview-phone">
+                  <div class="phone-frame phone-frame-compact">
+                    <div class="phone-topbar">
+                      <span class="phone-brand-text">SpendMind</span>
+                      <span class="phone-month-pill num">Dec 2026</span>
+                    </div>
+                    <div class="phone-body">
+                      <div class="mock-hero-card">
+                        <div class="mock-hero-head">
+                          <span>Net Balance</span>
+                          <span class="mock-saved-pill num">67.1% saved</span>
+                        </div>
+                        <div class="mock-hero-balance num">&#8377;99,701.00</div>
+                      </div>
+                      <div class="mock-mini-card">
+                        <div class="mock-mini-title">Daily Cashflow</div>
+                        <svg class="mini-bar-svg" viewBox="0 0 210 56" aria-hidden="true">
+                          <rect x="8" y="8" width="10" height="44" rx="3" fill="#047857"/>
+                          <rect x="20" y="24" width="10" height="28" rx="3" fill="#BE123C"/>
+                          <rect x="44" y="34" width="10" height="18" rx="3" fill="#BE123C"/>
+                          <rect x="74" y="20" width="10" height="32" rx="3" fill="#047857"/>
+                          <rect x="86" y="30" width="10" height="22" rx="3" fill="#BE123C"/>
+                          <rect x="116" y="16" width="10" height="36" rx="3" fill="#047857"/>
+                          <rect x="128" y="28" width="10" height="24" rx="3" fill="#BE123C"/>
+                          <rect x="158" y="26" width="10" height="26" rx="3" fill="#BE123C"/>
+                          <rect x="184" y="36" width="10" height="16" rx="3" fill="#BE123C"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- History Panel -->
+            <div
+              role="tabpanel"
+              id="panel-history"
+              aria-labelledby="tab-history"
+              class="preview-panel"
+              hidden
+            >
+              <div class="preview-grid">
+                <div class="preview-copy">
+                  <h3>Date-grouped history with instant filters</h3>
+                  <p>
+                    Find any transaction in seconds using debounced search, type or payment method filters, and Today / Yesterday grouped cards.
+                  </p>
+                  <ul class="preview-bullets">
+                    <li>Today, Yesterday, and calendar date headers with daily totals</li>
+                    <li>Filter by Expense/Income, category, and UPI/Card/Cash/Bank</li>
+                    <li>One-tap Excel (.xlsx) export of your currently filtered view</li>
+                  </ul>
+                </div>
+                <div class="preview-phone">
+                  <div class="phone-frame phone-frame-compact">
+                    <div class="phone-topbar">
+                      <span class="phone-brand-text">Transactions</span>
+                      <span class="phone-month-pill num">Dec 2026</span>
+                    </div>
+                    <div class="phone-body">
+                      <div class="mock-search-bar">Search notes or category...</div>
+                      <div class="mock-filter-chips">
+                        <span class="mock-chip active">All</span>
+                        <span class="mock-chip">Expense</span>
+                        <span class="mock-chip">UPI</span>
+                        <span class="mock-chip">Cash</span>
+                      </div>
+                      <div class="mock-date-group">
+                        <div class="mock-date-label">Today</div>
+                        <div class="mock-tx-list">
+                          <div class="mock-tx-row">
+                            <div class="mock-tx-left">
+                              <span class="mock-tx-icon expense">U</span>
+                              <div>
+                                <div class="mock-tx-name">Metro &amp; Ride Share</div>
+                                <div class="mock-tx-meta">Transport · UPI</div>
+                              </div>
+                            </div>
+                            <span class="mock-tx-amt expense num">-&#8377;640</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mock-date-group">
+                        <div class="mock-date-label">Yesterday</div>
+                        <div class="mock-tx-list">
+                          <div class="mock-tx-row">
+                            <div class="mock-tx-left">
+                              <span class="mock-tx-icon expense">F</span>
+                              <div>
+                                <div class="mock-tx-name">Bakery &amp; Tea</div>
+                                <div class="mock-tx-meta">Food · Cash</div>
+                              </div>
+                            </div>
+                            <span class="mock-tx-amt expense num">-&#8377;1,120</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Budgets Panel -->
+            <div
+              role="tabpanel"
+              id="panel-budgets"
+              aria-labelledby="tab-budgets"
+              class="preview-panel"
+              hidden
+            >
+              <div class="preview-grid">
+                <div class="preview-copy">
+                  <h3>Visual limits that warn before you overspend</h3>
+                  <p>
+                    Assign monthly spending caps per expense category and spot categories crossing 80% or 100% directly on your Dashboard and Budgets screen.
+                  </p>
+                  <ul class="preview-bullets">
+                    <li>Teal bars for healthy spending pace</li>
+                    <li>Amber warning state automatically triggered at 80%+</li>
+                    <li>Rose exceeded badge when monthly spend crosses 100%</li>
+                  </ul>
+                </div>
+                <div class="preview-phone">
+                  <div class="phone-frame phone-frame-compact">
+                    <div class="phone-topbar">
+                      <span class="phone-brand-text">Budgets</span>
+                      <span class="phone-month-pill num">Dec 2026</span>
+                    </div>
+                    <div class="phone-body">
+                      <div class="mock-budget-card">
+                        <div class="mock-budget-top">
+                          <span>Shopping</span>
+                          <span class="mock-badge ok num">42%</span>
+                        </div>
+                        <div class="mock-track"><span class="mock-fill ok prog-42"></span></div>
+                        <div class="mock-budget-sub num">&#8377;6,300 of &#8377;15,000</div>
+                      </div>
+                      <div class="mock-budget-card">
+                        <div class="mock-budget-top">
+                          <span>Transport</span>
+                          <span class="mock-badge warn num">84%</span>
+                        </div>
+                        <div class="mock-track"><span class="mock-fill warn prog-84"></span></div>
+                        <div class="mock-budget-sub num">&#8377;3,780 of &#8377;4,500</div>
+                      </div>
+                      <div class="mock-budget-card">
+                        <div class="mock-budget-top">
+                          <span>Bills &amp; Utilities</span>
+                          <span class="mock-badge over num">104%</span>
+                        </div>
+                        <div class="mock-track"><span class="mock-fill over prog-100"></span></div>
+                        <div class="mock-budget-sub num">&#8377;21,840 of &#8377;21,000</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="section-title">From sign-up to insight in three steps</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal-target">
+            <span class="step-num num">01</span>
+            <h3>Create your account or open the demo</h3>
+            <p>Sign up in seconds or explore immediately with pre-seeded transactions and budgets.</p>
+          </article>
+          <article class="step-card reveal-target">
+            <span class="step-num num">02</span>
+            <h3>Log transactions as they happen</h3>
+            <p>Pick a category, payment method, and amount from a fast, thumb-friendly bottom sheet.</p>
+          </article>
+          <article class="step-card reveal-target">
+            <span class="step-num num">03</span>
+            <h3>Review trends &amp; export reports</h3>
+            <p>Watch budget bars update in real time and download formatted Excel or CSV summaries anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Engineering Trust Band -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="trust-band reveal-target">
+          <div class="section-header section-header-left">
+            <span class="section-kicker">Security &amp; Engineering</span>
+            <h2 class="section-title">Built with real backend safeguards</h2>
+            <p class="section-subtitle">
+              No shortcuts or client-only mocks—your ledger runs on validated SQL transactions and strict browser headers.
+            </p>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-item">
+              <h3>HTTP-only JWT Cookies</h3>
+              <p>SameSite=Lax session cookies, rate-limited auth endpoints, and async bcryptjs hashing.</p>
+            </div>
+            <div class="trust-item">
+              <h3>Parameterized MySQL Queries</h3>
+              <p>Strictly prepared statements via mysql2/promise scoped to the authenticated user ID.</p>
+            </div>
+            <div class="trust-item">
+              <h3>Exact Monetary Storage</h3>
+              <p>All amounts stored in DECIMAL(12,2) columns to eliminate floating-point rounding drift.</p>
+            </div>
+            <div class="trust-item">
+              <h3>Hardened Exports &amp; CSP</h3>
+              <p>Strict Helmet Content Security Policy and CSV formula-injection neutralization.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title">Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Is SpendMind free to use and self-host?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. SpendMind runs on standard Node.js, Express 5, and MySQL with zero paid SaaS dependencies, so you can use it locally or self-host it freely.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Can I try it without creating an account first?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Click <strong>Try Live Demo</strong> to prefill the seeded demo account (<code>demo@spendmind.app</code> / <code>Demo@12345</code>) and explore two months of sample transactions and budgets.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Why do my exported Excel files display properly formatted dates?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              SpendMind generates real <code>.xlsx</code> workbooks with explicit column widths and UTC-safe <code>dd-mm-yyyy</code> dates so columns never clip or turn into <code>########</code>, plus optional CSV exports with clean <code>YYYY-MM-DD</code> strings.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Which currencies and payment methods are supported?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              You can switch your display currency between <code>INR</code>, <code>USD</code>, <code>EUR</code>, and <code>GBP</code> in Settings, and tag every transaction with <code>UPI</code>, <code>Card</code>, <code>Cash</code>, or <code>Bank Transfer</code>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Is it mobile-friendly?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. The logged-in app is built mobile-first with a thumb-friendly bottom navigation bar, centered quick-add button, bottom-sheet modals, date-grouped cards, and safe-area inset padding.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal-target">
+          <div class="cta-content">
+            <h2>Ready to see where your money goes?</h2>
+            <p>Start logging daily expenses and tracking monthly budgets in under a minute.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="/register" class="btn btn-white btn-lg">Create Free Account</a>
+            <a href="/login?demo=1" class="btn btn-outline-white btn-lg">Try Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="brand-link" aria-label="SpendMind home">
+          <svg class="brand-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="#0F766E"/>
+            <path d="M5 15.5h4l2.5-6 4 9 2.5-4.5H23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20.5" cy="7.5" r="1.6" fill="#99F6E4"/>
+          </svg>
+          <span class="brand-wordmark">SpendMind</span>
+        </a>
+        <p class="footer-tagline">Track daily spending with clarity.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <a href="#features">Features</a>
+          <a href="#preview">Preview</a>
+          <a href="#security">Security</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <a href="/login">Log In</a>
+          <a href="/register">Get Started</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>Built with HTML5, CSS3, Vanilla JS, Chart.js, Express 5 &amp; MySQL</span>
+      <span>&copy; 2026 SpendMind</span>
+    </div>
+  </footer>
+</body>
+</html>
